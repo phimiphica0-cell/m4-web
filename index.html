@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BailanClass — ບົດຮຽນອອນລາຍ 11 ວິຊາ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e0d;
+      --bg-card: #121715;
+      --bg-input: #0e1210;
+      --border: #252e29;
+      --text: #eef3f0;
+      --muted: #8ea096;
+      --green: #3d6b56;
+      --green-bright: #5ca883;
+      --amber: #f5b942;
+      --lamp-glow: rgba(245, 198, 92, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans Lao", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.4s ease;
+    }
+
+    body.light-on {
+      background: radial-gradient(circle at 50% 0%, #242113 0%, #0d120f 45%, #090b0a 100%);
+    }
+
+    /* Cover Banner */
+    .cover-banner {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: linear-gradient(135deg, #102019 0%, #0b0e0d 60%, #1d2618 100%);
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .cover-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,14,13,0.92), rgba(11,14,13,0.25));
+    }
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    .brand-title span { color: var(--green-bright); }
+    .top-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+    }
+    .chip-btn {
+      background: rgba(18, 23, 21, 0.85);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    .chip-btn:hover { border-color: var(--green-bright); }
+
+    /* Container */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 16px 80px;
+    }
+
+    /* Lamp Section */
+    .lamp-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: -10px 0 12px;
+      position: relative;
+      user-select: none;
+    }
+    .lamp-svg {
+      width: 170px;
+      height: 120px;
+      overflow: visible;
+    }
+    .lamp-cone {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    body.light-on .lamp-cone { opacity: 1; }
+    .lamp-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: -10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body.light-on .lamp-hint { color: var(--amber); }
+
+    /* Card */
+    .card {
+      background: rgba(18, 23, 21, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      transition: box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    body.light-on .card {
+      border-color: rgba(245, 185, 66, 0.35);
+      box-shadow: 0 0 40px rgba(245, 185, 66, 0.08), 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-header { text-align: center; margin-bottom: 16px; }
+    .card-header h2 { font-size: 22px; font-weight: 800; }
+    .card-header h2 span { color: var(--green-bright); }
+    .card-header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* Promo badge */
+    .promo-box {
+      border: 1px solid var(--border);
+      background: rgba(61, 107, 86, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .promo-box strong { color: var(--text); }
+    .badge-free {
+      background: #2b3831;
+      color: #b7d5c6;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    /* Google button */
+    .google-btn {
+      width: 100%;
+      background: #eef2f0;
+      color: #161c19;
+      border: none;
+      border-radius: 999px;
+      padding: 11px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    /* Forms */
+    .form-group { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input, select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--green-bright); }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .radio-row { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; font-size: 14px; }
+    .radio-row label { display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
+    .radio-row input { width: auto; accent-color: var(--green-bright); }
+
+    .note-box {
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      background: rgba(245, 185, 66, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      color: #dfd3b8;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--green-bright); }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #4b8268, #355f4c);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .primary-btn:hover { filter: brightness(1.08); }
+
+    /* Subjects Grid */
+    .subjects-header { text-align: center; margin: 12px 0 18px; }
+    .subjects-header h2 { font-size: 24px; font-weight: 800; }
+    .subjects-header p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .subject-card {
+      background: linear-gradient(160deg, rgba(22, 26, 28, 0.95), rgba(11, 14, 15, 0.95));
+      border: 1px solid var(--c, #2f3b35);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 165px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .subject-card:active { transform: scale(0.98); }
+    .subject-icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .subject-code { font-size: 11px; color: var(--c); font-weight: 700; }
+    .subject-name { font-size: 15px; font-weight: 800; margin: 2px 0 4px; }
+    .subject-desc { font-size: 11px; color: var(--muted); line-height: 1.4; margin-bottom: 10px; }
+    .subject-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      border: 1px solid var(--c);
+      color: var(--text);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* Hidden utility */
+    .hidden { display: none !important; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: #141a17;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .modal h3 { font-size: 17px; margin-bottom: 10px; }
+    .preview-img {
+      width: 100%;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin: 8px 0 12px;
+      background: #0b0e0d;
+    }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .secondary-btn {
+      flex: 1;
+      background: #232c28;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px;
+      border-radius: 10px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .danger-btn {
+      background: #472020;
+      color: #ffd0d0;
+      border: 1px solid #6b2d2d;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Banner (Admin can change this image) -->
+  <div class="cover-banner" id="coverBanner">
+    <div class="cover-overlay"></div>
+    <div class="cover-content">
+      <div class="brand-title">Bailan<span>Class</span></div>
+    </div>
+    <div class="top-actions">
+      <button class="chip-btn" id="switchViewBtn" onclick="toggleView()">11 ວິຊາ</button>
+      <button class="chip-btn" onclick="openAdminModal()">⚙ ແອັດມິນ</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Auth View -->
+    <div id="authView">
+      <div class="lamp-wrap" onclick="toggleLamp()">
+        <svg class="lamp-svg" viewBox="0 0 200 130">
+          <!-- Light Cone -->
+          <polygon class="lamp-cone" points="105,52 178,52 200,130 55,130" fill="url(#lampGlow)" />
+          <defs>
+            <linearGradient id="lampGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd56b" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ffd56b" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Stand -->
+          <path d="M55 110 L92 110 M74 110 L62 66 L108 32" stroke="#365947" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <!-- Shade -->
+          <path d="M100 32 L138 18 L152 50 L102 52 Z" fill="#2c4e3d" stroke="#45755d" stroke-width="2"/>
+          <!-- Cord -->
+          <line x1="138" y1="50" x2="138" y2="92" stroke="#d9d0b4" stroke-width="2" stroke-dasharray="3,2"/>
+          <rect x="134" y="92" width="8" height="14" rx="4" fill="#f5b942"/>
+        </svg>
+        <div class="lamp-hint" id="lampHint">ດຶງສາຍເພື່ອເປີດໄຟ →</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Bailan<span>Class</span></h2>
+          <p>ເຂົ້າສູ່ລະບົບ ຫຼື ລົງທະບຽນ ເພື່ອໃຊ້ງານ</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="tabLogin" onclick="setAuthTab('login')">ເຂົ້າສູ່ລະບົບ</button>
+          <button class="tab-btn" id="tabRegister" onclick="setAuthTab('register')">ລົງທະບຽນ</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" onsubmit="handleAuthSubmit(event, 'login')">
+          <div class="form-group">
+            <label>ຊື່ຜູ້ໃຊ້</label>
+            <input type="text" placeholder="ປ້ອນຊື່ຜູ້ໃຊ້" required />
+          </div>
+          <div class="form-group">
+            <label>ລະຫັດຜ່ານ</label>
+            <input type="password" placeholder="••••••••" required />
+          </div>
+          <div class="check-row">
+            <input type="checkbox" id="rememberLogin" checked />
+            <label for="rememberLogin" style="margin:0;">ຈື່ຂ້ອຍໄວ້ໃນເຄື່ອງນີ້ 30 ມື້</label>
+          </div>
+          <button class="primary-btn" type="submit">ເຂົ້າສູ່ລະບົບ</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="hidden" onsubmit="handleAuthSubmit(event, 'register')">
+          <div class="promo-box">
+            <span class="badge-free">FREE</span> ແພັກເກດ: <strong>ຟຣີ</strong> — ເຂົ້າໃຊ້ໄດ້ທັນທີຫຼັງລົງທະບຽນ
+          </div>
+
+          <button type="button" class="google-btn" onclick="alert('ຕ້ອງເຊື່ອມ Google Sign-In ໃນຂັ້ນຕອນ Backend ຈິງ')">
+            <span>G</span> ລົງຊື່ສະໝັກໃຊ້ດ້ວຍ Google
+          </button>
+
+          <div class="radio-row">
+            <span>ຂ້ອຍເປັນ:</span>
+            <label><input type="radio" name="role" value="student" checked /> ນັກຮຽນ</label>
+            <label><input type="radio" name="role" value="teacher" /> ອາຈານ</label>
+          </div>
+
+          <div class="form-group">
+            <label>ຊື່ ແລະ ນາມສະກຸນ</label>
+            <input type="text" placeholder="ເຊັ່ນ: ນາງ ມາລີ ສີສະຫວັດ" required />
+          </div>
+
+          <div class="form-group">
+            <label>ໂຮງຮຽນ</label>
+            <select>
+              <option>ມສ ຜາຕັ້ງ</option>
+              <option>ມສ ວຽງຈັນ</option>
+              <option>ໂຮງຮຽນອື່ນ...</option>
+            </select>
+          </div>
+
+          <div class="row-3 form-group">
+            <div>
+              <label>ຊັ້ນ</label>
+              <select>
+                <option>ເລືອກ</option>
+                <option>ມ.1</option><option>ມ.2</option><option>ມ.3</option>
+                <option>ມ.4</option><option>ມ.5</option><option>ມ.6</option><option>ມ.7</option>
+              </select>
+            </div>
+            <div>
+              <label>ຫ້ອງ</label>
+              <select>
+                <option>ເລືອກ</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div>
+              <label>ເລກທີ</label>
+              <input type="number" min="1" max="99" placeholder="1-99" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>ເບີໂທ (ໃຫ້ອາຈານຕິດຕໍ່ໄດ້)</label>
+            <input type="tel" placeholder="ເຊັ່ນ 020 5555 1234" />
+          </div>
+
+          <div class="form-group">
+            <label>ຊື່ຜູ້ໃຊ້ (ອັງກິດ)</label>
+            <input type="text" placeholder="ຕົວອັກສອນອັງກິດ ຫຼື ຕົວເລກ" required />
+          </div>
+
+          <div class="form-group">
+            <label>ລະຫັດຜ່ານ (ຢ່າງໜ້ອຍ 8 ຕົວ)</label>
+            <input type="password" minlength="8" placeholder="ຢ່າງໜ້ອຍ 8 ຕົວ" required />
+          </div>
+
+          <div class="form-group">
+            <label>ພິມລະຫັດຜ່ານອີກຄັ້ງ</label>
+            <input type="password" minlength="8" placeholder="ພິມລະຫັດຜ່ານອີກຄັ້ງ" required />
+          </div>
+
+          <div class="form-group">
+            <label>ອີເມວ (Gmail) — ບໍ່ບັງຄັບ ແຕ່ແນະນຳ</label>
+            <input type="email" placeholder="ເຊັ່ນ somchai@gmail.com" />
+          </div>
+
+          <div class="note-box">
+            <strong>ຄວນໃສ່ອີເມວ:</strong> ຖ້າລືມລະຫັດຜ່ານ ທ່ານຈະຕັ້ງລະຫັດໃໝ່ເອງດ້ວຍອີເມວນີ້ໄດ້ ບໍ່ຕ້ອງລໍອາຈານ.
+          </div>
+
+          <button class="primary-btn" type="submit">ລົງທະບຽນ</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Subjects View -->
+    <div id="subjectsView" class="hidden">
+      <div class="subjects-header">
+        <h2>11 ວິຊາ</h2>
+        <p>ເລືອກວິຊາ ແລະ ຊັ້ນ ມ.1–ມ.7 ຫຼັງເຂົ້າສູ່ລະບົບ</p>
+      </div>
+      <div class="subjects-grid" id="subjectsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Admin Modal (Single Admin Cover Editor) -->
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal">
+      <div id="adminLoginBox">
+        <h3>⚙ ເຂົ້າລະບົບແອັດມິນ (ຄົນດຽວ)</h3>
+        <p class="hint" style="margin-bottom:10px;">ປ້ອນລະຫັດຜ່ານແອັດມິນເພື່ອປ່ຽນຮູບປົກເວັບ (ລະຫັດເລີ່ມຕົ້ນ: <strong>admin1234</strong>)</p>
+        <input type="password" id="adminPassInput" placeholder="ລະຫັດຜ່ານແອັດມິນ" />
+        <div class="btn-row">
+          <button class="secondary-btn" onclick="closeAdminModal()">ຍົກເລີກ</button>
+          <button class="primary-btn" style="flex:1;" onclick="verifyAdmin()">ເຂົ້າໃຊ້</button>
+        </div>
+      </div>
+
+      <div id="adminEditorBox" class="hidden">
+        <h3>🖼 ປ່ຽນຮູບປົກເວັບ BailanClass</h3>
+        <label>ອັບໂຫຼດຮູບຈາກເຄື່ອງ</label>
+        <input type="file" id="coverFileInput" accept="image/*" onchange="previewCoverFile(event)" />
+        <div class="form-group" style="margin-top:10px;">
+          <label>ຫຼື ວາງລິ້ງຮູບ (URL)</label>
+          <input type="url" id="coverUrlInput" placeholder="https://..." oninput="previewCoverUrl(this.value)" />
+        </div>
+        <img id="coverPreview" class="preview-img" alt="Cover preview" />
+        <div class="btn-row">
+          <button class="danger-btn" onclick="resetCover()">ລຶບຮູບ</button>
+          <button class="secondary-btn" onclick="closeAdminModal()">ປິດ</button>
+          <button class="primary-btn" style="flex:1;" onclick="saveCover()">ບັນທຶກ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = "admin1234"; // ປ່ຽນລະຫັດແອັດມິນຢູ່ບ່ອນນີ້
+    const COVER_KEY = "bailan_cover_image";
+
+    const subjects = [
+      { id: "01", en: "Physics", lo: "ຟີຊິກ", desc: "ແຮງ ການເຄື່ອນທີ່ ຄື້ນ ແລະ ໄຟຟ້າ", grade: "ມ.4–7", count: "113 ບົດ", color: "#38bdf8", icon: "⚛️" },
+      { id: "02", en: "Chemistry", lo: "ເຄມີ", desc: "ຕາຕະລາງທາດ ພັນທະເຄມີ ແລະ ການປ່ຽນແປງ", grade: "ມ.4–7", count: "101 ບົດ", color: "#4ade80", icon: "🧪" },
+      { id: "03", en: "Mathematics", lo: "ຄະນິດສາດ", desc: "ພຶດຊະຄະນິດ ເລຂາຄະນິດ ແລະ ຕຣີໂກນມິຕິ", grade: "ມ.1–7", count: "254 ບົດ", color: "#facc15", icon: "📐" },
+      { id: "04", en: "Biology", lo: "ຊີວະ", desc: "ເຊວ ຮ່າງກາຍ ພັນທຸກຳ ແລະ ລະບົບນິເວດ", grade: "ມ.4–7", count: "85 ບົດ", color: "#f472b6", icon: "🧬" },
+      { id: "05", en: "Science", lo: "ວິທະຍາສາດ ທຳມະຊາດ", desc: "ທຳມະຊາດ ສິ່ງມີຊີວິດ ສານ ແລະ ພະລັງງານ", grade: "ມ.1–3", count: "162 ບົດ", color: "#fb923c", icon: "🔎" },
+      { id: "06", en: "Lao", lo: "ພາສາລາວ", desc: "ອັກສອນ ໄວຍາກອນ ການອ່ານ ແລະ ການຂຽນ", grade: "ມ.1–7", count: "116 ບົດ", color: "#fb7185", icon: "💬" },
+      { id: "07", en: "Literature", lo: "ວັນນະຄະດີ", desc: "ອ່ານ ແລະ ວິເຄາະວັນນະຄະດີລາວ-ຕ່າງປະເທດ", grade: "ມ.1–7", count: "74 ບົດ", color: "#a78bfa", icon: "📖" },
+      { id: "08", en: "Geography", lo: "ພູມສາດ", desc: "ແຜນທີ່ ດິນຟ້າອາກາດ ຊັບພະຍາກອນ", grade: "ມ.1–7", count: "132 ບົດ", color: "#2dd4bf", icon: "🌍" },
+      { id: "09", en: "History", lo: "ປະຫວັດສາດ", desc: "ປະຫວັດສາດລາວ ແລະ ໂລກ", grade: "ມ.1–7", count: "106 ບົດ", color: "#f59e0b", icon: "🏛️" },
+      { id: "10", en: "Civics", lo: "ສຶກສາພົນລະເມືອງ", desc: "ສິດ ໜ້າທີ່ ກົດໝາຍ ແລະ ສິນທຳ", grade: "ມ.1–7", count: "117 ບົດ", color: "#60a5fa", icon: "🚩" },
+      { id: "11", en: "English", lo: "ພາສາອັງກິດ", desc: "ຄຳສັບ ໄວຍາກອນ ການຟັງ ເວົ້າ ອ່ານ ຂຽນ", grade: "ມ.1–7", count: "220 ບົດ", color: "#eab308", icon: "Aa" }
+    ];
+
+    let tempCoverData = "";
+
+    function renderSubjects() {
+      const grid = document.getElementById("subjectsGrid");
+      grid.innerHTML = subjects.map(s => `
+        <div class="subject-card" style="--c:${s.color}" onclick="alert('ເປີດວິຊາ: ${s.lo} (${s.grade})')">
+          <div>
+            <div class="subject-icon">${s.icon}</div>
+            <div class="subject-code">${s.id} · ${s.en}</div>
+            <div class="subject-name">${s.lo}</div>
+            <div class="subject-desc">${s.desc}</div>
+          </div>
+          <div class="subject-tags">
+            <span class="tag">${s.grade}</span>
+            <span class="tag">${s.count}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleLamp() {
+      document.body.classList.toggle("light-on");
+      const isOn = document.body.classList.contains("light-on");
+      document.getElementById("lampHint").textContent = isOn ? "ປິດໄຟ ←" : "ດຶງສາຍເພື່ອເປີດໄຟ →";
+    }
+
+    function setAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabRegister").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+    }
+
+    function handleAuthSubmit(e, mode) {
+      e.preventDefault();
+      alert(mode === "login" ? "ເຂົ້າສູ່ລະບົບສຳເລັດ!" : "ລົງທະບຽນສຳເລັດ!");
+      showView("subjects");
+    }
+
+    function showView(view) {
+      const showSub = view === "subjects";
+      document.getElementById("authView").classList.toggle("hidden", showSub);
+      document.getElementById("subjectsView").classList.toggle("hidden", !showSub);
+      document.getElementById("switchViewBtn").textContent = showSub ? "← ໜ້າຫຼັກ" : "11 ວິຊາ";
+    }
+
+    function toggleView() {
+      const isSubVisible = !document.getElementById("subjectsView").classList.contains("hidden");
+      showView(isSubVisible ? "auth" : "subjects");
+    }
+
+    // Cover Management (Admin Only)
+    function applySavedCover() {
+      const saved = localStorage.getItem(COVER_KEY);
+      const banner = document.getElementById("coverBanner");
+      if (saved) {
+        banner.style.backgroundImage = `url('${saved}')`;
+      } else {
+        banner.style.backgroundImage = "linear-gradient(135deg, #102019 0%, #0b0e0d 60%, #1d2618 100%)";
+      }
+    }
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.remove("hidden");
+      document.getElementById("adminLoginBox").classList.remove("hidden");
+      document.getElementById("adminEditorBox").classList.add("hidden");
+      document.getElementById("adminPassInput").value = "";
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.add("hidden");
+    }
+
+    function verifyAdmin() {
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === ADMIN_PASSWORD) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminEditorBox").classList.remove("hidden");
+        const current = localStorage.getItem(COVER_KEY) || "";
+        tempCoverData = current;
+        document.getElementById("coverPreview").src = current;
+      } else {
+        alert("ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ!");
+      }
+    }
+
+    function previewCoverFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        tempCoverData = ev.target.result;
+        document.getElementById("coverPreview").src = tempCoverData;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewCoverUrl(url) {
+      tempCoverData = url.trim();
+      document.getElementById("coverPreview").src = tempCoverData;
+    }
+
+    function saveCover() {
+      if (tempCoverData) {
+        localStorage.setItem(COVER_KEY, tempCoverData);
+      }
+      applySavedCover();
+      closeAdminModal();
+    }
+
+    function resetCover() {
+      localStorage.removeItem(COVER_KEY);
+      tempCoverData = "";
+      document.getElementById("coverPreview").src = "";
+      document.getElementById("coverUrlInput").value = "";
+      applySavedCover();
+    }
+
+    renderSubjects();
+    applySavedCover();
+  </script>
+</body>
+</html>
